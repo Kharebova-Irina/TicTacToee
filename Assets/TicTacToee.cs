@@ -52,36 +52,36 @@ public class TicTacToee : MonoBehaviour
     
     if (textComponent == null)
     {
-        Debug.LogError("❌ НЕ НАЙДЕН TextMeshPro в клетке " + index + "!");
+        Debug.LogError(" НЕ НАЙДЕН TextMeshPro в клетке " + index + "!");
         Debug.LogError("Проверь, что внутри кнопки " + cells[index].name + " есть дочерний объект Text (TMP)");
         return;
     }
     
-    Debug.Log("✅ TextMeshPro найден: " + textComponent.name);
+    Debug.Log(" TextMeshPro найден: " + textComponent.name);
     Debug.Log("Текущий текст: '" + textComponent.text + "'");
     
     // Меняем текст
     textComponent.text = board[index];
-    Debug.Log("✅ Текст изменён на: '" + textComponent.text + "'");
+    Debug.Log(" Текст изменён на: '" + textComponent.text + "'");
     
     // Проверяем победу
     if (CheckWin(board[index]))
     {
         statusText.text = "Победили " + board[index] + "!";
         gameOver = true;
-        Debug.Log("🏆 Победа: " + board[index]);
+        Debug.Log(" Победа: " + board[index]);
     }
     else if (!board.Contains(""))
     {
         statusText.text = "Ничья!";
         gameOver = true;
-        Debug.Log("🤝 Ничья");
+        Debug.Log(" Ничья");
     }
     else
     {
         isXTurn = !isXTurn;
         statusText.text = "Ход: " + (isXTurn ? "X" : "O");
-        Debug.Log("➡️ Следующий ход: " + (isXTurn ? "X" : "O"));
+        Debug.Log(" Следующий ход: " + (isXTurn ? "X" : "O"));
     }
     
     Debug.Log("=== КОНЕЦ MakeMove ===");
